@@ -4,115 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venta por mudanza</title>
-<meta name="claude:search" content="Catálogo de muebles y electrodomésticos en venta por mudanza en Madrid, con precio y estado de cada artículo. Se puede filtrar por categoría y ver qué está disponible, reservado o vendido. Página tipo mercadillo o garage sale para compartir por WhatsApp.">
+<meta name="description" content="Muebles, electrodomésticos y decoración en venta en Madrid, con fotos y precios.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Me mudo a Buenos Aires y vendo todo">
+<meta property="og:description" content="Muebles, electrodomésticos y decoración en Madrid, con fotos y precios.">
+<meta property="og:url" content="https://gonzalocazes95.github.io/venta-mudanza/">
+<meta property="og:image" content="https://gonzalocazes95.github.io/venta-mudanza/fotos/sofa-soderhamn.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:#4fb3e8;--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#f3f8fc,#12233a);--ink:light-dark(#10223a,#e8f1f8);--mute:light-dark(#4a5d73,#9fb3c8);--acc:#ff7a1a;--line:light-dark(#dbe7f0,#1f3550)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Filas de fotos de igual altura, cada una con su proporción real (sin recortes); lo que no tiene foto va en una lista de precios. */
+:root{
+  color-scheme:light dark;
+  --sky:#8fcdf2; --navy:#0f2a44;
+  --bg:light-dark(#ffffff,#0c1c2c);
+  --ink:light-dark(#0f2a44,#e9f2f9);
+  --mute:light-dark(#4b6076,#a3b7c9);
+  --line:light-dark(#cfdfea,#27405a);
+  --on:light-dark(#0f2a44,#8fcdf2); --on-ink:light-dark(#ffffff,#0f2a44);
+  --res:light-dark(#a33f00,#ffac70);
+  --font:Archivo,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1212px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.top{background:var(--sky);color:var(--navy)}
+.top .wrap{padding-block:clamp(32px,6vw,64px) clamp(28px,4vw,44px)}
+.top h1{font-size:clamp(38px,8.2vw,92px);font-weight:800;font-stretch:125%;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.top p{max-width:56ch;margin-top:20px;font-size:clamp(16px,1.6vw,19px)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:none;font-weight:500}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-ink)}
+
+.photos{--h:min(48vw,290px);display:flex;flex-wrap:wrap;gap:32px 24px;list-style:none}
+.item{--r:.75;flex:var(--r) 1 calc(var(--r)*var(--h));max-width:min(100%,calc(var(--r)*var(--h)*1.5));min-width:0}
+.open{display:block;position:relative;width:100%;padding:0;border:0;background:none}
+.open img{display:block;width:100%;height:auto;aspect-ratio:var(--r);border-radius:4px;background:var(--line)}
+.count{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:4px;background:#0f2a44;color:#fff;font-size:13px;font-weight:500}
+.item h3{margin-top:12px;font-size:16px;font-weight:600;line-height:1.25}
+.price{font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .price{margin-top:4px;font-size:24px;line-height:1.2}
+.desc{color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px}
+.state{font-size:14px;font-weight:700;color:var(--res);margin-top:4px}
+.sold .price{text-decoration:line-through}
+.sold .open img{opacity:.45}
+.sold h3,.sold .price,.sold .state{color:var(--mute)}
+
+.more{margin-top:56px}
+.more h2{font-size:clamp(24px,3vw,34px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.1}
+.more>p{color:var(--mute);margin-top:6px}
+.list{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-block:14px;border-top:1px solid var(--line)}
+.list li>div{min-width:0}
+.list h3{font-size:16px;font-weight:600;line-height:1.3}
+.list .price{font-size:20px}
+.empty{padding-block:24px;color:var(--mute)}
+footer{margin-top:64px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{padding-block:24px 48px}
+footer p{max-width:65ch}
+
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0c1c2c;color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog :focus-visible{outline-color:#fff}
+dialog button{min-width:48px;min-height:48px;padding:0 16px;border:1px solid #57708a;border-radius:6px;background:none;color:#fff;font-weight:600}
+dialog button:hover{border-color:#fff}
+dialog button:disabled{opacity:.35;cursor:default}
+.vtop,.vnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+.vtop h2{font-size:17px;font-weight:600;line-height:1.25}
+.vnav{justify-content:center;font-variant-numeric:tabular-nums;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.vstrip{display:flex;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vstrip::-webkit-scrollbar{display:none}
+.vstrip img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
 </style>
 </head>
 <body>
-
-<style>
-.hero{background:var(--sky);color:#10223a;padding:40px 0 34px}
-.hero h1{font-size:clamp(32px,6vw,52px);max-width:16ch}
-.hero p{font-size:17px;max-width:60ch;margin:14px 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
-.facts div{font-size:14px}
-.facts b{display:block;font:700 30px/1 Outfit,sans-serif}
-.how{background:#10223a;color:#fff;padding:14px 0;font-size:15px}
-.how b{color:var(--acc)}
-</style>
-<header class="hero">
+<header class="top">
   <div class="wrap">
-    <h1>Vendo todo: me mudo de Madrid a Buenos Aires</h1>
-    <p>Muebles, electrodomésticos y deco de mi piso. Todo en buen estado y con el precio a la vista. Lo que ya se vendió o está reservado aparece marcado.</p>
-    <div class="facts">
-      <div><b id="nDisp"></b>disponibles</div>
-      <div><b id="nRes"></b>reservados</div>
-      <div><b id="nVend"></b>vendidos</div>
-    </div>
+    <h1>Me mudo a Buenos Aires y vendo todo</h1>
+    <p>Todo se entrega en mano en Madrid. Si te interesa algo, respondé al mensaje de WhatsApp donde te llegó este link con el nombre del artículo.</p>
   </div>
 </header>
-<div class="how"><div class="wrap"><b>¿Te interesa algo?</b> Respondé al mensaje de WhatsApp donde te llegó este link con el nombre del artículo. Entrega en mano en Madrid.</div></div>
 
-<style>
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.chips button{flex:none;font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:#10223a;color:#fff;border-color:#10223a}
-:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--sky);color:#10223a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--sky);color:#10223a}}
-.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.tog{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
-.tog input{width:20px;height:20px;accent-color:var(--acc)}
-</style>
-<nav class="bar" aria-label="Filtros">
-  <div class="wrap">
-    <div class="chips" id="chips"></div>
-    <label class="tog"><input type="checkbox" id="onlyAv"> Mostrar solo lo disponible</label>
-  </div>
-</nav>
+<main class="wrap">
+  <div class="filters" id="filters" role="group" aria-label="Filtrar artículos"></div>
+  <div id="content" aria-live="polite"><p class="empty">Cargando la lista…</p></div>
+</main>
 
-<style>
-main{padding:8px 0 48px}
-.room{margin-top:28px}
-.room h2{font-size:26px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.gal{position:relative;margin-bottom:6px}
-.gal .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;scrollbar-width:none}
-.gal .strip::-webkit-scrollbar{display:none}
-.gal img{flex:0 0 100%;width:100%;max-width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:start;background:var(--line);display:block}
-.gal .n{position:absolute;right:8px;bottom:8px;background:rgba(16,34,58,.78);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:10px;pointer-events:none}
-.it h3{font-size:19px;line-height:1.2}
-.it p{margin:0;font-size:14px;color:var(--mute)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
-.price{font:700 26px/1 Outfit,sans-serif}
-.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:12px;background:light-dark(#e2f2fb,#1c3a57);color:var(--ink)}
-.tag.res{background:#ffe1c9;color:#7a3300}
-.tag.sold{background:#10223a;color:#fff}
-.it.s-sold{opacity:.55}.it.s-sold .price{text-decoration:line-through}
-.new{color:var(--acc);font-size:13px;font-weight:600}
-.empty{color:var(--mute);padding:24px 0}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
-</style>
-<main class="wrap" id="list"></main>
-<footer><div class="wrap">Precios en euros. Si querés más fotos de algo, pedímelas por WhatsApp. Si querés varias cosas juntas, preguntame por un precio de combo.</div></footer>
+<footer><div class="wrap"><p>Precios en euros. Si querés llevarte varias cosas, preguntame por un precio de combo.</p></div></footer>
+
+<dialog id="viewer" aria-labelledby="vname">
+  <div class="vtop"><h2 id="vname"></h2><button type="button" id="vclose">Cerrar</button></div>
+  <div class="vstrip" id="vstrip" tabindex="0" aria-label="Fotos"></div>
+  <div class="vnav" id="vnav"><button type="button" id="vprev">Anterior</button><span id="vpos"></span><button type="button" id="vnext">Siguiente</button></div>
+</dialog>
 
 <script>
 {
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const chips=document.getElementById('chips'),list=document.getElementById('list'),onlyAv=document.getElementById('onlyAv');
-let items=[],cats=["Todo"],cat="Todo";
-const st=i=>i.estado==="vendido"?"sold":i.estado==="reservado"?"res":"";
+const euros=n=>esc(n)+'&nbsp;€';
+const fotos=i=>[].concat(i.foto||[]).filter(Boolean);
+const libre=i=>i.estado!=='vendido'&&i.estado!=='reservado';
+const TODO='Todo',LIBRES='Solo disponibles';
+let items=[],filtro=TODO;
+
+const estado=i=>libre(i)?'':`<p class="state">${i.estado==='vendido'?'Vendido':'Reservado'}</p>`;
+const desc=i=>i.descripcion?`<p class="desc">${esc(i.descripcion)}</p>`:'';
+const clase=i=>i.estado==='vendido'?' sold':'';
+
+function conFoto(i){
+  const f=fotos(i),h=i.horizontal;
+  return `<li class="item${clase(i)}" style="--r:${h?1.3333:.75}">
+    <button type="button" class="open" data-id="${esc(i.id)}" aria-label="Ampliar fotos de ${esc(i.nombre)}">
+      <img src="${esc(f[0])}" alt="${esc(i.nombre)}" width="${h?1200:900}" height="${h?900:1200}">
+      ${f.length>1?`<span class="count">${f.length} fotos</span>`:''}
+    </button>
+    <h3>${esc(i.nombre)}</h3><p class="price">${euros(i.precio)}</p>${estado(i)}${desc(i)}</li>`;
+}
+const sinFoto=i=>`<li class="${clase(i)}"><div><h3>${esc(i.nombre)}</h3>${desc(i)}${estado(i)}</div><span class="price">${euros(i.precio)}</span></li>`;
 
 function draw(){
-  chips.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
-  const vis=items.filter(i=>(cat==="Todo"||i.categoria===cat)&&(!onlyAv.checked||!st(i)));
-  const rooms=[...new Set(vis.map(i=>i.ambiente))];
-  list.innerHTML=rooms.length?rooms.map(r=>`<section class="room"><h2>${esc(r)}</h2><div class="grid">${vis.filter(i=>i.ambiente===r).map(card).join('')}</div></section>`).join(''):'<p class="empty">No hay artículos con este filtro.</p>';
-  document.getElementById('nDisp').textContent=items.filter(i=>!st(i)).length;
-  document.getElementById('nRes').textContent=items.filter(i=>st(i)==="res").length;
-  document.getElementById('nVend').textContent=items.filter(i=>st(i)==="sold").length;
+  const ops=[TODO,...new Set(items.map(i=>i.categoria))];
+  if(items.some(i=>!libre(i)))ops.push(LIBRES);
+  $('filters').innerHTML=ops.map(o=>`<button type="button" aria-pressed="${o===filtro}">${esc(o)}</button>`).join('');
+  const vis=items.filter(i=>filtro===TODO||(filtro===LIBRES?libre(i):i.categoria===filtro));
+  const a=vis.filter(i=>fotos(i).length),b=vis.filter(i=>!fotos(i).length);
+  $('content').innerHTML=(a.length?`<ul class="photos">${a.map(conFoto).join('')}</ul>`:'')
+    +(b.length?`<section class="more"${a.length?'':' style="margin-top:8px"'}><h2>${a.length?'También vendo':'En venta'}</h2><p>De estas cosas todavía no subí fotos. Pedímelas por WhatsApp.</p><ul class="list">${b.map(sinFoto).join('')}</ul></section>`:'')
+    ||'<p class="empty">No hay artículos con este filtro.</p>';
+  // Si la foto tiene otra proporción que la prevista, el marco se ajusta a la foto.
+  document.querySelectorAll('.open img').forEach(im=>{
+    const fit=()=>{if(im.naturalWidth)im.closest('.item').style.setProperty('--r',im.naturalWidth/im.naturalHeight)};
+    im.complete?fit():im.addEventListener('load',fit,{once:true});
+  });
 }
-function card(i){
-  const s=st(i),tag=s==="sold"?'<span class="tag sold">Vendido</span>':s==="res"?'<span class="tag res">Reservado</span>':'<span class="tag">Disponible</span>';
-  const fs=[].concat(i.foto||[]).filter(Boolean);
-  const img=fs.length?`<div class="gal"><div class="strip">${fs.map((f,k)=>`<img src="${esc(f)}" alt="${esc(i.nombre)}${fs.length>1?` (foto ${k+1} de ${fs.length})`:''}" loading="lazy">`).join('')}</div>${fs.length>1?`<span class="n">1/${fs.length} · deslizá</span>`:''}</div>`:'';
-  return `<article class="it s-${s||'av'}">${img}<h3>${esc(i.nombre)}</h3>${i.menosDeUnAnio?'<span class="new">Menos de 1 año de uso</span>':''}${i.descripcion?`<p>${esc(i.descripcion)}</p>`:''}<div class="row"><span class="price">${esc(i.precio)} €</span>${tag}</div></article>`;
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  filtro=b.textContent;draw();
+  $('filters').querySelector('[aria-pressed=true]').focus();
+});
+
+const v=$('viewer'),strip=$('vstrip');
+const pos=()=>Math.round(strip.scrollLeft/(strip.clientWidth||1));
+function marcar(){
+  const n=strip.children.length,p=pos();
+  $('vpos').textContent=`${p+1} de ${n}`;
+  $('vprev').disabled=p===0;$('vnext').disabled=p>=n-1;
 }
-list.addEventListener('scroll',e=>{const s=e.target;if(!s.classList||!s.classList.contains('strip'))return;const n=s.parentNode.querySelector('.n');if(n)n.textContent=`${Math.round(s.scrollLeft/s.clientWidth)+1}/${s.children.length}`},true);
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;draw()});
-onlyAv.addEventListener('change',draw);
-fetch('productos.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d;cats=["Todo",...new Set(items.map(i=>i.categoria))];draw()})
-  .catch(()=>{list.innerHTML='<p class="empty">No se pudo cargar la lista. Si abriste el archivo directo, usá un servidor local (ver README).</p>'});
+const mover=d=>strip.scrollTo({left:(pos()+d)*strip.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('content').addEventListener('click',e=>{
+  const b=e.target.closest('.open');if(!b)return;
+  const i=items.find(x=>x.id===b.dataset.id),f=fotos(i);
+  $('vname').innerHTML=`${esc(i.nombre)}, ${euros(i.precio)}`;
+  strip.innerHTML=f.map((s,k)=>`<img src="${esc(s)}" alt="${esc(i.nombre)}, foto ${k+1} de ${f.length}">`).join('');
+  $('vnav').hidden=f.length<2;$('vnav').style.display=f.length<2?'none':'';
+  v.showModal();strip.scrollLeft=0;marcar();
+});
+strip.addEventListener('scroll',marcar,{passive:true});
+$('vprev').addEventListener('click',()=>mover(-1));
+$('vnext').addEventListener('click',()=>mover(1));
+$('vclose').addEventListener('click',()=>v.close());
+v.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();mover(1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();mover(-1)}
+});
+
+fetch('productos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r;return r.json()}).then(d=>{items=d;draw()})
+  .catch(()=>{$('content').innerHTML='<p class="empty">No se pudo cargar la lista. Revisá tu conexión y volvé a abrir la página.</p>'});
 }
 </script>
 </body>
