@@ -180,7 +180,7 @@ v.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'){e.preventDefault();mover(-1)}
 });
 
-fetch('productos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r;return r.json()}).then(d=>{items=d;draw()})
+fetch('productos.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r;return r.json()}).then(d=>{items=d;draw()})
   .catch(()=>{$('content').innerHTML='<p class="empty">No se pudo cargar la lista. Revisá tu conexión y volvé a abrir la página.</p>'});
 }
 </script>

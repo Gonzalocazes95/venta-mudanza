@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administrar venta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Una columna pensada para el celular: agregar arriba, lista de productos abajo. */
+:root{
+  color-scheme:light dark;
+  --sky:#8fcdf2; --navy:#0f2a44;
+  --bg:light-dark(#ffffff,#0c1c2c);
+  --ink:light-dark(#0f2a44,#e9f2f9);
+  --mute:light-dark(#4b6076,#a3b7c9);
+  --line:light-dark(#cfdfea,#27405a);
+  --field:light-dark(#f4f9fd,#132639);
+  --on:light-dark(#0f2a44,#8fcdf2); --on-ink:light-dark(#ffffff,#0f2a44);
+  --bad:light-dark(#b3261e,#ff9a8f); --ok:light-dark(#1d6b3a,#8fdcaa);
+  --font:Archivo,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#vAdmin{display:grid;gap:40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font)}
+h1,h2,p,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:640px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--sky);color:var(--navy)}
+.top .wrap{padding-block:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:24px;font-weight:800;font-stretch:120%;letter-spacing:-.02em;line-height:1.1}
+.top a,.top button{color:var(--navy);font-weight:600}
+.top .acts{display:flex;gap:16px;align-items:center}
+.top button{background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
+main.wrap{padding-block:24px 64px;display:grid;gap:40px}
+section{display:grid;gap:16px}
+h2{font-size:22px;font-weight:800;font-stretch:115%;letter-spacing:-.01em;line-height:1.15}
+.hint{color:var(--mute);font-size:15px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:6px;border:1px solid var(--on);background:var(--on);color:var(--on-ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.msg{min-height:1.5em;font-weight:600}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs figure{margin:0;display:grid;gap:4px;width:96px;font-size:13px;color:var(--mute)}
+.thumbs img{width:96px;height:96px;object-fit:contain;background:var(--field);border:1px solid var(--line);border-radius:4px}
+.thumbs button{min-height:36px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-size:14px}
+ol.steps{padding-left:22px;display:grid;gap:8px}
+code{font-size:.92em;background:var(--field);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
+.list li>div{min-width:0}
+.list img,.list .nofoto{width:56px;height:56px;object-fit:contain;border-radius:4px;background:var(--field)}
+.list .nofoto{display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center;line-height:1.1}
+.list strong{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.list span{color:var(--mute);font-size:14px}
+.list .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.list .btn{min-height:40px;padding:0 14px;font-size:14px}
+.card{max-width:420px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Administrar venta</h1>
+  <div class="acts"><a href="./" target="_blank" rel="noopener">Ver la página</a><button type="button" id="salir" hidden>Salir</button></div>
+</div></header>
+
+<main class="wrap">
+  <section id="vLogin" class="card">
+    <h2>Entrar</h2>
+    <form id="fLogin">
+      <label>Usuario<input id="usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Contraseña<input id="clave" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" id="bLogin">Entrar</button>
+      <p class="msg" id="mLogin" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="vSetup" class="card" hidden>
+    <h2>Conectar este dispositivo</h2>
+    <p class="hint">Esto se hace una sola vez en cada celular o computadora. El código queda guardado acá, protegido con tu contraseña.</p>
+    <ol class="steps">
+      <li>Abrí <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> con tu cuenta.</li>
+      <li>En <b>Token name</b> poné <code>venta-mudanza</code> y en <b>Expiration</b> elegí 90 días.</li>
+      <li>En <b>Repository access</b> elegí <b>Only select repositories</b> y marcá <code>venta-mudanza</code>.</li>
+      <li>En <b>Permissions</b>, buscá <b>Contents</b> y elegí <b>Read and write</b>.</li>
+      <li>Tocá <b>Generate token</b>, copiá el código (empieza con <code>github_pat_</code>) y pegalo acá.</li>
+    </ol>
+    <form id="fSetup">
+      <label>Código de GitHub<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></label>
+      <button class="btn" id="bSetup">Conectar</button>
+      <p class="msg" id="mSetup" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="vAdmin" hidden>
+    <section>
+      <h2>Agregar producto</h2>
+      <form id="fAdd">
+        <label>Nombre<input id="nombre" required maxlength="120" autocomplete="off"></label>
+        <label>Fotos <small>La primera es la principal. Se publican enteras, sin recortar.</small><input id="fotos" type="file" accept="image/*" multiple></label>
+        <div class="thumbs" id="thumbs"></div>
+        <label>Descripción <small>(opcional)</small><textarea id="descripcion" maxlength="400"></textarea></label>
+        <div class="row">
+          <label>Precio en € <small>(vacío = consultar)</small><input id="precio" type="number" inputmode="numeric" min="0" step="1"></label>
+          <label>Categoría<select id="categoria"><option>Muebles</option><option>Electrodomésticos</option><option>Decoración</option><option>Otros</option></select></label>
+        </div>
+        <button class="btn" id="bAdd">Agregar a la página</button>
+        <p class="msg" id="mAdd" aria-live="polite"></p>
+      </form>
+    </section>
+    <section>
+      <h2 id="tList">Productos publicados</h2>
+      <p class="msg" id="mList" aria-live="polite"></p>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const CFG={owner:'Gonzalocazes95',repo:'venta-mudanza',branch:new URLSearchParams(location.search).get('rama')||'main',
+  user:'GonzaloCazes',salt:'VgW+O6WSct0pmpPGLXnMgA==',hash:'l5pRzd972+dojrh5k+j1xqJg3RwdyAR8Jz/MTe/8P0A=',iter:600000,
+  author:{name:'Gonzalocazes95',email:'55100338+Gonzalocazes95@users.noreply.github.com'}};
+const KEY='venta-admin-'+CFG.branch;
+const $=id=>document.getElementById(id);
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const msg=(id,t,k='')=>{const m=$(id);m.textContent=t;m.className='msg '+k};
+const show=v=>['vLogin','vSetup','vAdmin'].forEach(x=>$(x).hidden=x!==v);
+let pass='',token='',items=[],nuevas=[];
+
+async function pbkdf(p,salt,bits){
+  const k=await crypto.subtle.importKey('raw',te.encode(p),'PBKDF2',false,['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:CFG.iter},k,bits));
+}
+async function aesKey(p,salt){return crypto.subtle.importKey('raw',await pbkdf(p,salt,256),'AES-GCM',false,['encrypt','decrypt'])}
+const leer=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+async function guardarToken(t){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(pass,salt),te.encode(t)));
+  try{localStorage.setItem(KEY,JSON.stringify({salt:b64(salt),iv:b64(iv),ct:b64(ct)}))}catch{}
+}
+async function abrirToken(){
+  const s=leer();if(!s)return '';
+  try{return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(s.iv)},await aesKey(pass,unb64(s.salt)),unb64(s.ct)))}catch{return ''}
+}
+
+async function gh(path,opt={},t=token){
+  const r=await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}${path?"/"+path:""}`,{method:opt.method||'GET',
+    headers:{Authorization:'Bearer '+t,Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})},
+    body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'});
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
+  return opt.raw?r.text():r.status===204?null:r.json();
+}
+const leerProductos=ref=>gh(`contents/productos.json?ref=${ref}`,{raw:true}).then(JSON.parse);
+const fotosDe=i=>[].concat(i.foto||[]).filter(Boolean);
+
+// Un solo commit con todos los cambios. cambiar() recibe la lista actual y devuelve {lista, archivos, mensaje}.
+async function publicar(cambiar){
+  const ref=await gh(`git/ref/heads/${CFG.branch}`),base=ref.object.sha;
+  const [c,actual]=await Promise.all([gh(`git/commits/${base}`),leerProductos(base)]);
+  const {lista,archivos,mensaje}=cambiar(actual);
+  const json=JSON.stringify(lista,null,0).replace(/^\[/,'[\n  ').replace(/\},\{/g,'},\n  {').replace(/\]$/,'\n]\n');
+  archivos.push({path:'productos.json',b64:b64(te.encode(json))});
+  const tree=[];
+  for(const f of archivos){
+    if(f.b64==null){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
+    const b=await gh('git/blobs',{method:'POST',body:{content:f.b64,encoding:'base64'}});
+    tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});
+  }
+  const t=await gh('git/trees',{method:'POST',body:{base_tree:c.tree.sha,tree}});
+  const date=new Date().toISOString();
+  const n=await gh('git/commits',{method:'POST',body:{message:mensaje,tree:t.sha,parents:[base],author:{...CFG.author,date},committer:{...CFG.author,date}}});
+  await gh(`git/refs/heads/${CFG.branch}`,{method:'PATCH',body:{sha:n.sha}});
+  items=lista;dibujar();
+}
+const errorTxt=e=>e.status===401?'GitHub rechazó el código: puede haber vencido. Tocá Salir, entrá de nuevo y conectá un código nuevo.'
+  :e.status===403||e.status===404?'El código no tiene permiso para escribir. Revisá que tenga Contents: Read and write para venta-mudanza.'
+  :e.status===409||e.status===422?'Hubo otro cambio al mismo tiempo. Volvé a intentarlo.'
+  :'No se pudo conectar con GitHub. Revisá tu conexión y volvé a intentarlo.';
+
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();$('bLogin').disabled=true;msg('mLogin','Comprobando…');
+  try{
+    const ok=$('usuario').value.trim()===CFG.user&&b64(await pbkdf($('clave').value,unb64(CFG.salt),256))===CFG.hash;
+    if(!ok){msg('mLogin','Usuario o contraseña incorrectos.','bad');return}
+    pass=$('clave').value;$('clave').value='';msg('mLogin','');$('salir').hidden=false;
+    token=await abrirToken();
+    if(token)await entrar();else show('vSetup');
+  }finally{$('bLogin').disabled=false}
+});
+$('fSetup').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('token').value.trim();$('bSetup').disabled=true;msg('mSetup','Comprobando el código…');
+  try{
+    const r=await gh('',{},t);
+    if(!r.permissions||!r.permissions.push){msg('mSetup','El código funciona pero no puede escribir. Elegí Contents: Read and write.','bad');return}
+    token=t;await guardarToken(t);$('token').value='';msg('mSetup','');await entrar();
+  }catch(err){msg('mSetup',err.status===401?'GitHub no reconoce ese código. Copialo de nuevo, completo.':errorTxt(err),'bad')}
+  finally{$('bSetup').disabled=false}
+});
+$('salir').addEventListener('click',()=>{pass='';token='';items=[];$('salir').hidden=true;show('vLogin')});
+
+async function entrar(){
+  show('vAdmin');msg('mList','Cargando productos…');
+  try{items=await leerProductos(CFG.branch);msg('mList','');dibujar()}
+  catch(e){msg('mList',errorTxt(e),'bad')}
+}
+function dibujar(){
+  $('tList').textContent=`Productos publicados (${items.length})`;
+  const ul=$('list');ul.replaceChildren();
+  for(const i of items){
+    const li=document.createElement('li'),f=fotosDe(i)[0];
+    li.innerHTML=(f?`<img alt="" src="">`:`<div class="nofoto">sin foto</div>`)+`<div><strong></strong><span></span></div><div class="acts"><button type="button" class="btn ghost">Sacar</button></div>`;
+    if(f)li.querySelector('img').src=`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${f}`;
+    li.querySelector('strong').textContent=i.nombre;
+    li.querySelector('span').textContent=i.precio==null?'Consultar precio':i.precio+' €';
+    li.querySelector('button').addEventListener('click',()=>confirmar(li,i));
+    ul.append(li);
+  }
+}
+function confirmar(li,i){
+  const acts=li.querySelector('.acts');
+  acts.innerHTML='<button type="button" class="btn danger">Sí, sacar</button><button type="button" class="btn ghost">Cancelar</button>';
+  const [si,no]=acts.querySelectorAll('button');si.focus();
+  no.addEventListener('click',dibujar);
+  si.addEventListener('click',async()=>{
+    si.disabled=no.disabled=true;si.textContent='Sacando…';
+    try{
+      await publicar(lista=>{
+        const resto=lista.filter(x=>x.id!==i.id),usadas=new Set(resto.flatMap(fotosDe));
+        const borrar=[...new Set(fotosDe(lista.find(x=>x.id===i.id)||{}))].filter(p=>!usadas.has(p));
+        return {lista:resto,archivos:borrar.map(path=>({path,b64:null})),mensaje:`Saca ${i.nombre}`};
+      });
+      msg('mList',`Listo: saqué "${i.nombre}". La página se actualiza en 1 o 2 minutos.`,'ok');
+    }catch(e){msg('mList',errorTxt(e),'bad');dibujar()}
+  });
+}
+
+// Fotos: se achican a 1200 px como máximo, sin recortar.
+async function procesar(file){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}
+  catch{throw new Error(`No pude abrir "${file.name}". Si es HEIC, mandala desde el celular o pasala a JPG.`)}
+  const s=Math.min(1,1200/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),h=Math.round(bmp.height*s);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.75));
+  return {w,h,url:URL.createObjectURL(blob),b64:b64(new Uint8Array(await blob.arrayBuffer()))};
+}
+function thumbs(){
+  const box=$('thumbs');box.replaceChildren();
+  nuevas.forEach((f,k)=>{
+    const fig=document.createElement('figure');
+    fig.innerHTML=`<img alt=""><figcaption>${k?'Foto '+(k+1):'Principal'}</figcaption><button type="button">Quitar</button>`;
+    fig.querySelector('img').src=f.url;
+    fig.querySelector('button').addEventListener('click',()=>{URL.revokeObjectURL(f.url);nuevas.splice(k,1);thumbs()});
+    box.append(fig);
+  });
+}
+$('fotos').addEventListener('change',async e=>{
+  msg('mAdd','Preparando fotos…');
+  try{for(const f of e.target.files)nuevas.push(await procesar(f));msg('mAdd','')}
+  catch(err){msg('mAdd',err.message,'bad')}
+  e.target.value='';thumbs();
+});
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'producto';
+$('fAdd').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nombre=$('nombre').value.trim();if(!nombre){msg('mAdd','Escribí el nombre del producto.','bad');$('nombre').focus();return}
+  if(!nuevas.length){msg('mAdd','Agregá al menos una foto.','bad');$('fotos').focus();return}
+  const p=$('precio').value.trim();
+  $('bAdd').disabled=true;msg('mAdd','Publicando…');
+  try{
+    await publicar(lista=>{
+      let id=slug(nombre),n=2;const ids=new Set(lista.map(x=>x.id));while(ids.has(id))id=slug(nombre)+'-'+n++;
+      const rutas=nuevas.map((f,k)=>`fotos/${id}${k?'-'+(k+1):''}.jpg`);
+      const prod={id,nombre,precio:p===''?null:Number(p),categoria:$('categoria').value,descripcion:$('descripcion').value.trim(),estado:'disponible',
+        foto:rutas.length>1?rutas:rutas[0],...(nuevas[0].w>nuevas[0].h?{horizontal:true}:{})};
+      const k=lista.findIndex(x=>!fotosDe(x).length);
+      const out=[...lista];out.splice(k<0?out.length:k,0,prod);
+      return {lista:out,archivos:nuevas.map((f,j)=>({path:rutas[j],b64:f.b64})),mensaje:`Agrega ${nombre}`};
+    });
+    $('fAdd').reset();nuevas.forEach(f=>URL.revokeObjectURL(f.url));nuevas=[];thumbs();
+    msg('mAdd',`Listo: agregué "${nombre}". La página se actualiza en 1 o 2 minutos.`,'ok');
+  }catch(err){msg('mAdd',errorTxt(err),'bad')}
+  finally{$('bAdd').disabled=false}
+});
+}
+</script>
+</body>
+</html>
