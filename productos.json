@@ -20,16 +20,16 @@
   {"id":"banco-bambu","nombre":"Banco de bambú","precio":25,"categoria":"Muebles","descripcion":"","estado":"disponible","foto":"fotos/banco-bambu.jpg","horizontal":true},
   {"id":"veladores-ratan-x2","nombre":"Veladores de rejilla x2","precio":25,"categoria":"Decoración","descripcion":"Pantalla de rejilla y patas negras.","estado":"disponible","foto":"fotos/veladores-ratan-x2.jpg"},
   {"id":"canasto-planta","nombre":"Canasto con planta artificial","precio":25,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":"fotos/canasto-planta.jpg"},
-  {"id":"base-espevar-180","nombre":"Base de cama IKEA ESPEVÄR 180x200","precio":100,"categoria":"Muebles","descripcion":"Con funda lavable y 8 patas.","estado":"disponible","foto":""},
-  {"id":"colchon-emma-180","nombre":"Colchón Emma 180x200","precio":120,"categoria":"Muebles","descripcion":"Ideal en combo con la base ESPEVÄR.","estado":"disponible","foto":""},
-  {"id":"mesas-luz-vihals","nombre":"Mesas de luz IKEA VIHALS x2 con cestas BRANÄS","precio":50,"categoria":"Muebles","descripcion":"Blancas, con ruedas y cesta de ratán. 25 € cada una.","estado":"disponible","foto":""},
+  {"id":"sofa-cama-alvdalen","nombre":"Sofá cama IKEA ÄLVDALEN 3 plazas con 2 edredones y almohadas","precio":90,"categoria":"Muebles","descripcion":"Abierto queda una cama de 135x194 cm.","estado":"disponible","foto":["fotos/sofa-cama-alvdalen.jpg","fotos/sofa-cama-alvdalen-2.jpg"],"horizontal":true},
+  {"id":"base-espevar-180","nombre":"Base de cama IKEA ESPEVÄR 180x200","precio":100,"categoria":"Muebles","descripcion":"Con funda lavable y 8 patas.","estado":"disponible","foto":["fotos/base-espevar-180.jpg","fotos/colchon-emma-180.jpg"],"horizontal":true},
+  {"id":"colchon-emma-180","nombre":"Colchón Emma 180x200","precio":120,"categoria":"Muebles","descripcion":"Ideal en combo con la base ESPEVÄR.","estado":"disponible","foto":["fotos/colchon-emma-180.jpg","fotos/base-espevar-180.jpg"],"horizontal":true},
+  {"id":"mesas-luz-vihals","nombre":"Mesas de luz IKEA VIHALS x2 con cestas BRANÄS","precio":50,"categoria":"Muebles","descripcion":"Blancas, con ruedas y cesta de ratán. 25 € cada una.","estado":"disponible","foto":"fotos/mesas-luz-vihals.jpg"},
+  {"id":"veladores-x2","nombre":"Veladores x2","precio":15,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":"fotos/veladores-x2.jpg"},
+  {"id":"canastos-fibra-x2","nombre":"Canastos de fibra natural x2","precio":30,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":"fotos/canastos-fibra-x2.jpg"},
   {"id":"silla-oficina","nombre":"Silla de oficina IKEA con reposacabezas","precio":45,"categoria":"Muebles","descripcion":"Blanca, respaldo de malla y reposabrazos.","estado":"disponible","foto":""},
   {"id":"escritorio-saljan","nombre":"Escritorio IKEA SÄLJAN efecto roble","precio":60,"categoria":"Muebles","descripcion":"186x63,5 cm, con 5 patas OLOV regulables de 60 a 90 cm.","estado":"disponible","foto":""},
-  {"id":"sofa-cama-alvdalen","nombre":"Sofá cama IKEA ÄLVDALEN 3 plazas con 2 edredones y almohadas","precio":90,"categoria":"Muebles","descripcion":"Abierto queda una cama de 135x194 cm.","estado":"disponible","foto":""},
   {"id":"colchon-perro","nombre":"Colchón para perro","precio":15,"categoria":"Otros","descripcion":"Funda lavable.","estado":"disponible","foto":""},
   {"id":"colchon-linenspa-150","nombre":"Colchón Linenspa 150x190","precio":30,"categoria":"Muebles","descripcion":"","estado":"disponible","foto":""},
   {"id":"base-cama-150","nombre":"Base de cama 150x190","precio":40,"categoria":"Muebles","descripcion":"Base + colchón Linenspa juntos: 70 €.","estado":"disponible","foto":""},
-  {"id":"ventiladores-x2","nombre":"Ventiladores x2","precio":30,"categoria":"Electrodomésticos","descripcion":"15 € cada uno.","estado":"disponible","foto":""},
-  {"id":"veladores-x2","nombre":"Veladores x2","precio":15,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":""},
-  {"id":"canastos-fibra-x2","nombre":"Canastos de fibra natural x2","precio":30,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":""}
+  {"id":"ventiladores-x2","nombre":"Ventiladores x2","precio":30,"categoria":"Electrodomésticos","descripcion":"15 € cada uno.","estado":"disponible","foto":""}
 ]
