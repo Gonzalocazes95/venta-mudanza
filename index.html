@@ -6,7 +6,7 @@
 <title>Venta por mudanza</title>
 <meta name="description" content="Muebles, electrodomésticos y decoración en venta en Madrid, con fotos y precios.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Me mudo a Buenos Aires y vendo todo">
+<meta property="og:title" content="Vendo por mudanza">
 <meta property="og:description" content="Muebles, electrodomésticos y decoración en Madrid, con fotos y precios.">
 <meta property="og:url" content="https://gonzalocazes95.github.io/venta-mudanza/">
 <meta property="og:image" content="https://gonzalocazes95.github.io/venta-mudanza/fotos/sofa-soderhamn.jpg">
@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .top{background:var(--sky);color:var(--navy)}
 .top .wrap{padding-block:clamp(32px,6vw,64px) clamp(28px,4vw,44px)}
 .top h1{font-size:clamp(38px,8.2vw,92px);font-weight:800;font-stretch:125%;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.top a{color:inherit;font-weight:700;white-space:nowrap}
 .top p{max-width:56ch;margin-top:20px;font-size:clamp(16px,1.6vw,19px)}
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px}
@@ -90,8 +91,8 @@ dialog button:disabled{opacity:.35;cursor:default}
 <body>
 <header class="top">
   <div class="wrap">
-    <h1>Me mudo a Buenos Aires y vendo todo</h1>
-    <p>Todo se entrega en mano en Madrid. Si te interesa algo, respondé al mensaje de WhatsApp donde te llegó este link con el nombre del artículo.</p>
+    <h1>Vendo por mudanza</h1>
+    <p>Todo se entrega en mano en Madrid por Calle de Antonio Arias 15. Si te interesa algo, hablame al <a href="https://wa.me/34654751692" target="_blank" rel="noopener">+34654751692</a>.</p>
   </div>
 </header>
 
@@ -100,7 +101,7 @@ dialog button:disabled{opacity:.35;cursor:default}
   <div id="content" aria-live="polite"><p class="empty">Cargando la lista…</p></div>
 </main>
 
-<footer><div class="wrap"><p>Precios en euros. Si querés llevarte varias cosas, preguntame por un precio de combo.</p></div></footer>
+<footer><div class="wrap"><p>Precios en euros.</p></div></footer>
 
 <dialog id="viewer" aria-labelledby="vname">
   <div class="vtop"><h2 id="vname"></h2><button type="button" id="vclose">Cerrar</button></div>
@@ -135,11 +136,11 @@ function conFoto(i){
 const sinFoto=i=>`<li class="${clase(i)}"><div><h3>${esc(i.nombre)}</h3>${desc(i)}${estado(i)}</div><span class="price">${precio(i)}</span></li>`;
 
 function draw(){
-  const ops=[TODO,...new Set(items.map(i=>i.categoria))];
+  const ops=[TODO,...new Set(items.filter(i=>fotos(i).length).map(i=>i.categoria))];
   if(items.some(i=>!libre(i)))ops.push(LIBRES);
   $('filters').innerHTML=ops.map(o=>`<button type="button" aria-pressed="${o===filtro}">${esc(o)}</button>`).join('');
   const vis=items.filter(i=>filtro===TODO||(filtro===LIBRES?libre(i):i.categoria===filtro));
-  const a=vis.filter(i=>fotos(i).length),b=vis.filter(i=>!fotos(i).length);
+  const a=vis.filter(i=>fotos(i).length),b=[];
   $('content').innerHTML=(a.length?`<ul class="photos">${a.map(conFoto).join('')}</ul>`:'')
     +(b.length?`<section class="more"${a.length?'':' style="margin-top:8px"'}><h2>${a.length?'También vendo':'En venta'}</h2><p>De estas cosas todavía no subí fotos. Pedímelas por WhatsApp.</p><ul class="list">${b.map(sinFoto).join('')}</ul></section>`:'')
     ||'<p class="empty">No hay artículos con este filtro.</p>';
