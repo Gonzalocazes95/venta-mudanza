@@ -16,7 +16,7 @@
   {"id":"tv-samsung-43","nombre":"TV Samsung 43\" 4K Smart TV","precio":150,"categoria":"Electrodomésticos","descripcion":"Modelo UE43AU7105K. Con mando.","estado":"disponible","foto":"fotos/tv-samsung-43.jpg","horizontal":true},
   {"id":"mueble-recibidor","nombre":"Mueble recibidor","precio":40,"categoria":"Muebles","descripcion":"Madera con 3 cajones y patas de metal negro.","estado":"disponible","foto":"fotos/mueble-recibidor.jpg","horizontal":true},
   {"id":"rack-barra-alcohol","nombre":"Rack barra para bebidas","precio":40,"categoria":"Muebles","descripcion":"Negro, con 3 estantes.","estado":"disponible","foto":"fotos/rack-barra-alcohol.jpg"},
-  {"id":"mesas-luz-beige-x2","nombre":"Mesas de luz beige x2","precio":null,"categoria":"Muebles","descripcion":"Con 2 estantes abiertos.","estado":"disponible","foto":"fotos/mesas-luz-beige-x2.jpg"},
+  {"id":"mesas-luz-beige-x2","nombre":"Mesas de luz beige x2","precio":25,"categoria":"Muebles","descripcion":"Con 2 estantes abiertos.","estado":"disponible","foto":"fotos/mesas-luz-beige-x2.jpg"},
   {"id":"banco-bambu","nombre":"Banco de bambú","precio":25,"categoria":"Muebles","descripcion":"","estado":"disponible","foto":"fotos/banco-bambu.jpg","horizontal":true},
   {"id":"veladores-ratan-x2","nombre":"Veladores de rejilla x2","precio":25,"categoria":"Decoración","descripcion":"Pantalla de rejilla y patas negras.","estado":"disponible","foto":"fotos/veladores-ratan-x2.jpg"},
   {"id":"canasto-planta","nombre":"Canasto con planta artificial","precio":25,"categoria":"Decoración","descripcion":"","estado":"disponible","foto":"fotos/canasto-planta.jpg"},
